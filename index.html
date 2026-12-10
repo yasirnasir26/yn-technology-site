@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YN Technology — Enterprise Engineering, Cloud, ERP, Commerce &amp; Global Delivery</title>
+  <meta
+    name="description"
+    content="YN Technology partners with global enterprises and high-growth brands across custom software, Microsoft 365 & Azure Cloud, SAP/Salesforce transformation, applied data & AI, cybersecurity, unified commerce, packaging, BPO, and dedicated engineering pods."
+  />
+  <link rel="icon" type="image/png" href="assets/images/yn-logo-mark.png" />
+
+  <!-- Editorial & Technical Typography (No generic AI fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular Architectural Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <!-- SCROLL READING PROGRESS RAIL & EDITORIAL POINTER RING -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="editorial-cursor" id="editorialCursor" aria-hidden="true"></div>
+
+  <!-- TOP UTILITY TELEMETRY BAR -->
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__left">
+        <span class="utility-bar__status">
+          <span class="status-dot" id="sheetStatusDot"></span>
+          <span id="sheetStatusText">Sheets Ready (Local Mirror · 0 Queued)</span>
+        </span>
+        <span class="utility-bar__locations">GLOBAL DELIVERY: KARACHI · DUBAI · LONDON · DALLAS</span>
+      </div>
+      <div class="utility-bar__right">
+        <button type="button" class="utility-bar__btn" data-open-drawer="trackerDrawer">
+          <span>Client Request Tracker</span>
+        </button>
+        <button type="button" class="utility-bar__btn" data-open-modal="dataConsoleModal">
+          <span>Google Sheets Console</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY FLAGSHIP HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand-mark" aria-label="YN Technology Home">
+        <span class="brand-mark__logo-wrap">
+          <img src="assets/images/yn-logo-mark.png" alt="YN Technology logo" class="brand-mark__img" />
+        </span>
+        <span class="brand-mark__text">
+          <span class="brand-mark__name">YN Technology</span>
+          <span class="brand-mark__sub">Global Systems &amp; Digital</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <button
+            type="button"
+            class="nav-link"
+            id="megaCapabilitiesBtn"
+            aria-expanded="false"
+            aria-controls="megaMenuPanel"
+            data-mega-trigger="capabilities"
+          >
+            <span>Capabilities</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+        <div class="nav-item">
+          <button
+            type="button"
+            class="nav-link"
+            id="megaIndustriesBtn"
+            aria-expanded="false"
+            aria-controls="megaMenuPanel"
+            data-mega-trigger="industries"
+          >
+            <span>Industries</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+        <a href="#workbench" class="nav-link">Scope Estimator</a>
+        <a href="#case-studies" class="nav-link">Case Studies</a>
+        <a href="#global-delivery" class="nav-link">Global Hubs</a>
+        <a href="#insights" class="nav-link">Insights</a>
+        <a href="#careers" class="nav-link">Careers</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="search-trigger"
+          data-open-modal="searchModal"
+          aria-label="Open global search"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+          <span>Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button
+          type="button"
+          class="brief-pill"
+          data-open-drawer="trackerDrawer"
+          aria-label="Open project brief and request tracker"
+        >
+          <span class="hide-sm">Brief</span>
+          <span class="brief-pill__count" id="briefCountBadge">0</span>
+        </button>
+
+        <a href="#consultation" class="btn btn--primary btn--sm">Start Engagement</a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          data-open-drawer="mobileNavDrawer"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ARCHITECTURAL FULL-WIDTH MEGA MENU -->
+    <div class="mega-menu" id="megaMenuPanel" role="region" aria-label="Enterprise Navigation Menu">
+      <div class="container">
+        <div class="mega-menu__inner" id="megaMenuContent">
+          <!-- Dynamically populated by js/app.js -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         HERO — ARCHITECTURAL CORPORATE EDITORIAL + KINETIC HEX-CIRCUIT MOTION
+         ==================================================================== -->
+    <section class="hero" id="hero">
+      <canvas class="hero-motion-canvas" id="heroMotionCanvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hero__top">
+          <div>
+            <div class="hero__badge-row">
+              <p class="eyebrow" style="margin-bottom: 0;">00 // GLOBAL SYSTEMS, MICROSOFT AZURE &amp; DIGITAL OPERATIONS</p>
+              <span class="tag tag--brass">Enterprise Flagship Partner</span>
+            </div>
+            <h1 class="display-serif h1 hero__title">
+              <span class="hero-line"><span style="--line-delay: 40ms;">Engineering <em>resilient</em> enterprises</span></span><br />
+              <span class="hero-line"><span style="--line-delay: 140ms;">across code, cloud, and commerce.</span></span>
+            </h1>
+          </div>
+
+          <div class="hero__right">
+            <p class="lead">
+              YN Technology unites tier-one enterprise transformation—Microsoft 365, Azure Cloud, SAP, Salesforce, data modernization, and cybersecurity—with high-velocity product engineering, growth marketing, structural packaging, BPO, and dedicated global squads.
+            </p>
+            <div class="hero__cta-row">
+              <a href="#workbench" class="btn btn--vermilion btn--lg">
+                <span>Configure Solution &amp; Estimate</span>
+                <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#capabilities" class="btn btn--outline btn--lg">Explore 9 Practices</a>
+            </div>
+            <div class="hero__meta-note">
+              <span>MICROSOFT AZURE &amp; M365 · ISO 27001 · CMMI L5</span>
+              <span>|</span>
+              <span>DIRECT EXECUTIVE RESPONSE &lt; 4 BUSINESS HOURS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__showcase">
+          <div class="hero__media" id="heroMediaStage">
+            <img
+              id="heroParallaxImg"
+              src="assets/images/hero-architecture.jpg"
+              alt="YN Technology architectural headquarters atrium in sunlit limestone concrete and dark steel"
+            />
+            <!-- KINETIC ORBITAL LOGO SEAL -->
+            <div class="hero-orbital-seal" aria-hidden="true">
+              <svg class="hero-orbital-seal__ring" viewBox="0 0 120 120">
+                <defs>
+                  <path id="orbitalTextPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+                </defs>
+                <circle cx="60" cy="60" r="55" fill="none" stroke="rgba(244,242,236,0.22)" stroke-width="1" stroke-dasharray="3 4" />
+                <text fill="#f4f2ec" font-family="IBM Plex Mono, monospace" font-size="7.4" letter-spacing="1.5">
+                  <textPath href="#orbitalTextPath">AZURE · M365 · SAP · AI · COMMERCE · BPO ·</textPath>
+                </text>
+              </svg>
+              <div class="hero-orbital-seal__core">
+                <img src="assets/images/yn-logo-mark.png" alt="" />
+              </div>
+            </div>
+            <div class="hero-dispatch" id="heroDispatchCard">
+              <div>
+                <div class="hero-dispatch__kicker">
+                  <span class="status-dot" style="width: 6px; height: 6px; background: #e6705e;"></span>
+                  <span id="dispatchKicker">FLAGSHIP MANDATE · BANKING</span>
+                </div>
+                <div class="hero-dispatch__title" id="dispatchTitle">Zero-Downtime Core Banking &amp; API Mesh Across 6 Markets</div>
+                <div class="hero-dispatch__meta" id="dispatchMeta">4.2M Active Accounts · 62% Faster Loan Turnaround · 99.99% Uptime</div>
+              </div>
+              <div class="hero-dispatch__controls">
+                <button type="button" class="btn btn--outline-dark btn--sm" id="dispatchInspectBtn">Inspect Dossier &nearr;</button>
+                <button type="button" class="voices-arrow" id="dispatchNextBtn" aria-label="Next featured mandate" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.22); color: #fff; width: 36px; height: 36px;">&rarr;</button>
+              </div>
+              <div class="hero-dispatch__progress" id="dispatchProgress"></div>
+            </div>
+          </div>
+
+          <div class="hero__metrics-column">
+            <div class="hero-metric">
+              <span class="hero-metric__label">01 / Global Engineering Scale</span>
+              <div class="hero-metric__value">
+                <strong data-count-target="1460" data-count-decimals="0">1,460</strong><span>+</span>
+              </div>
+              <p class="hero-metric__desc">Architects, developers, data scientists, creative leads, and CX specialists.</p>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric__label">02 / Enterprise Programs Shipped</span>
+              <div class="hero-metric__value">
+                <strong data-count-target="380" data-count-decimals="0">380</strong><span>+</span>
+              </div>
+              <p class="hero-metric__desc">Zero-downtime ERP cutovers, banking cores, storefronts, and managed hubs.</p>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric__label">03 / Client Retention Rate</span>
+              <div class="hero-metric__value">
+                <strong data-count-target="94.6" data-count-decimals="1">94.6</strong><span>%</span>
+              </div>
+              <p class="hero-metric__desc">Multi-year strategic engagements across North America, Europe, GCC, and APAC.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC ENTERPRISE ECOSYSTEM & ALLIANCE MARQUEE -->
+    <div class="alliance-strip" aria-label="Certified Delivery Ecosystem">
+      <div class="alliance-marquee">
+        <div class="alliance-track" id="allianceStrip"></div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         01 // COMBINED CAPABILITIES WORKBENCH (SYSTEMS + SALSOFT PORTFOLIO)
+         ==================================================================== -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">01 // PRACTICE AREAS &amp; CAPABILITIES</p>
+            <h2 class="display-serif h2">
+              Nine integrated practices built for <em>end-to-end</em> execution.
+            </h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="lead">
+              Select any practice below to inspect deliverables, technology stacks, and add individual capabilities directly into your interactive Project Brief.
+            </p>
+            <button type="button" class="btn btn--outline btn--sm" data-open-drawer="trackerDrawer">
+              Review Selected Brief Items
+            </button>
+          </div>
+        </div>
+
+        <div class="practice-workbench reveal" id="practiceWorkbench">
+          <div class="practice-list" id="practiceTabs" role="tablist" aria-label="Practice areas"></div>
+          <div class="practice-detail" id="practiceDetail" role="tabpanel"></div>
+        </div>
+
+        <!-- 4-STAGE DELIVERY LIFECYCLE ARCHITECTURE -->
+        <div style="margin-top: clamp(3.25rem, 5.5vw, 5rem);">
+          <div style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.75rem;">
+            <div>
+              <p class="eyebrow" style="margin-bottom: 0.45rem;">EXECUTION GOVERNANCE</p>
+              <h3 class="display-serif" style="font-size: clamp(1.9rem, 3vw, 2.65rem);">How we take mandates from <em>blueprint</em> to scale.</h3>
+            </div>
+            <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">FIXED-SCOPE · DEDICATED PODS · BOT GOVERNANCE</span>
+          </div>
+          <div class="lifecycle-grid reveal" id="lifecycleGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02 // INDUSTRIES VERTICAL MATRIX
+         ==================================================================== -->
+    <section class="section section--paper" id="industries">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">02 // REGULATED &amp; COMMERCIAL VERTICALS</p>
+            <h2 class="display-serif h2">
+              Domain depth across <em>eight</em> mission-critical industries.
+            </h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="lead">
+              Software fails when engineering ignores regulatory and operational reality. Our delivery pods bring pre-built compliance frameworks for banking, healthcare, retail, telecom, real estate, and sovereign programs.
+            </p>
+          </div>
+        </div>
+
+        <div class="industries-grid reveal" id="industriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03 // INTERACTIVE SOLUTION ARCHITECT & SCOPE ESTIMATOR WORKBENCH
+         ==================================================================== -->
+    <section class="section section--sand" id="workbench">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">03 // INTERACTIVE SOLUTION WORKBENCH</p>
+            <h2 class="display-serif h2">
+              Scope your architecture and receive a <em>live</em> blueprint.
+            </h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="lead">
+              Configure your required practices, delivery model, and timeline. Receive an instant indicative squad structure and investment range—logged directly into your Google Sheets analysis pipeline with a trackable Reference ID.
+            </p>
+          </div>
+        </div>
+
+        <div class="estimator-shell reveal">
+          <div class="estimator-main">
+            <div class="stepper" id="estimatorStepper">
+              <button type="button" class="stepper__item is-active" data-step-jump="1">
+                <span class="stepper__num">STEP 01</span>
+                <span class="stepper__label">Practice Scope</span>
+              </button>
+              <button type="button" class="stepper__item" data-step-jump="2">
+                <span class="stepper__num">STEP 02</span>
+                <span class="stepper__label">Delivery Model</span>
+              </button>
+              <button type="button" class="stepper__item" data-step-jump="3">
+                <span class="stepper__num">STEP 03</span>
+                <span class="stepper__label">Scale &amp; Timeline</span>
+              </button>
+              <button type="button" class="stepper__item" data-step-jump="4">
+                <span class="stepper__num">STEP 04</span>
+                <span class="stepper__label">Executive Dispatch</span>
+              </button>
+            </div>
+
+            <!-- STEP 1: PRACTICES -->
+            <div class="estimator-step is-active" data-step-panel="1">
+              <h3 class="h3">Which practices does this initiative span?</h3>
+              <p class="form-hint" style="margin-top: 0.4rem;">
+                Select one or more practices. Any capabilities added from the Practice Explorer are automatically carried in.
+              </p>
+              <div class="option-grid" id="estPracticeOptions"></div>
+            </div>
+
+            <!-- STEP 2: DELIVERY MODEL -->
+            <div class="estimator-step" data-step-panel="2">
+              <h3 class="h3">Preferred commercial &amp; delivery model</h3>
+              <p class="form-hint" style="margin-top: 0.4rem;">
+                Choose how YN Technology should structure ownership, governance, and staffing.
+              </p>
+              <div class="option-grid" id="estDeliveryOptions"></div>
+            </div>
+
+            <!-- STEP 3: SCALE & TIMELINE -->
+            <div class="estimator-step" data-step-panel="3">
+              <h3 class="h3">Organizational profile &amp; schedule constraints</h3>
+              <div class="form-grid" style="margin-top: 1.25rem;">
+                <div class="form-field">
+                  <label class="form-label" for="estIndustry">Primary Industry <span>*</span></label>
+                  <select class="form-select" id="estIndustry">
+                    <option value="Banking & Financial Services">Banking &amp; Financial Services</option>
+                    <option value="Telecommunications & Media">Telecommunications &amp; Media</option>
+                    <option value="Retail, E-Commerce & CPG">Retail, E-Commerce &amp; CPG</option>
+                    <option value="Healthcare & Life Sciences">Healthcare &amp; Life Sciences</option>
+                    <option value="Real Estate & PropTech">Real Estate &amp; PropTech</option>
+                    <option value="Public Sector & GovTech">Public Sector &amp; GovTech</option>
+                    <option value="Energy, Utilities & Manufacturing">Energy, Utilities &amp; Manufacturing</option>
+                    <option value="Education & EdTech">Education &amp; EdTech</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="estCompanySize">Organization Size <span>*</span></label>
+                  <select class="form-select" id="estCompanySize">
+                    <option value="Enterprise (1,000+ employees)">Enterprise (1,000+ employees)</option>
+                    <option value="Upper Mid-Market (250–999)">Upper Mid-Market (250–999)</option>
+                    <option value="Mid-Market (50–249)" selected>Mid-Market (50–249)</option>
+                    <option value="Growth / Startup (1–49)">Growth / Startup (1–49)</option>
+                    <option value="Public Sector / Government">Public Sector / Government</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="estTimeline">Target Go-Live Window <span>*</span></label>
+                  <select class="form-select" id="estTimeline">
+                    <option value="Immediate (Under 8 Weeks — Accelerated)">Immediate (Under 8 Weeks — Accelerated)</option>
+                    <option value="Standard (3–6 Months)" selected>Standard (3–6 Months)</option>
+                    <option value="Multi-Phase Program (6–12 Months)">Multi-Phase Program (6–12 Months)</option>
+                    <option value="Multi-Year Transformation (12+ Months)">Multi-Year Transformation (12+ Months)</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="estBudget">Allocated Investment Band</label>
+                  <select class="form-select" id="estBudget">
+                    <option value="$25k – $50k">$25k – $50k</option>
+                    <option value="$50k – $150k" selected>$50k – $150k</option>
+                    <option value="$150k – $350k">$150k – $350k</option>
+                    <option value="$350k – $1M+">$350k – $1M+</option>
+                    <option value="Seeking Advisory Estimate">Seeking Advisory Estimate</option>
+                  </select>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label class="form-label" for="estNotes">Architecture Context / Technical Objectives</label>
+                  <textarea
+                    class="form-textarea"
+                    id="estNotes"
+                    placeholder="Outline legacy systems, target cloud/ERP stack, compliance requirements (ISO, HIPAA, PCI-DSS), or desired pod roles..."
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: CONTACT & DISPATCH TO GOOGLE SHEETS -->
+            <div class="estimator-step" data-step-panel="4">
+              <h3 class="h3">Dispatch RFP Blueprint to Principal Architects</h3>
+              <p class="form-hint" style="margin-top: 0.4rem;">
+                Submitting generates your trackable Reference ID, unlocks a downloadable Executive Summary, and records deep-analysis intent into your connected Google Sheet.
+              </p>
+              <form id="estimatorSubmitForm" class="form-grid" style="margin-top: 1.25rem;">
+                <div class="form-field">
+                  <label class="form-label" for="estName">Full Name <span>*</span></label>
+                  <input class="form-input" id="estName" name="fullName" type="text" required placeholder="e.g. Ayesha Siddiqui" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="estEmail">Work Email <span>*</span></label>
+                  <input class="form-input" id="estEmail" name="workEmail" type="email" required placeholder="name@company.com" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="estCompany">Organization <span>*</span></label>
+                  <input class="form-input" id="estCompany" name="companyName" type="text" required placeholder="Company or Institution" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="estTitle">Role / Title</label>
+                  <input class="form-input" id="estTitle" name="jobTitle" type="text" placeholder="CTO, VP Engineering, Head of Ops" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="estPhone">Direct Phone / WhatsApp</label>
+                  <input class="form-input" id="estPhone" name="phone" type="tel" placeholder="+971 / +44 / +1 / +92" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="estRegion">Primary Operating Region</label>
+                  <select class="form-select" id="estRegion" name="countryRegion">
+                    <option value="Middle East (UAE / KSA / GCC)">Middle East (UAE / KSA / GCC)</option>
+                    <option value="North America (USA / Canada)">North America (USA / Canada)</option>
+                    <option value="UK & Europe">UK &amp; Europe</option>
+                    <option value="South Asia (Pakistan / APAC)">South Asia (Pakistan / APAC)</option>
+                    <option value="Global Multi-Region">Global Multi-Region</option>
+                  </select>
+                </div>
+              </form>
+            </div>
+
+            <div class="estimator-nav">
+              <button type="button" class="btn btn--outline" id="estPrevBtn" disabled>Previous Step</button>
+              <div style="display: flex; gap: 0.75rem;">
+                <button type="button" class="btn btn--primary" id="estNextBtn">Continue</button>
+                <button type="submit" form="estimatorSubmitForm" class="btn btn--vermilion" id="estFinishBtn" style="display: none;">
+                  Generate Reference ID &amp; Submit Brief
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- LIVE INDICATIVE ARCHITECTURE SIDEBAR -->
+          <aside class="estimator-blueprint spotlight-surface" aria-label="Live Indicative Architecture">
+            <div>
+              <div class="blueprint-header">
+                <p class="eyebrow" style="margin-bottom: 0.5rem;">LIVE INDICATIVE ARCHITECTURE</p>
+                <h3 class="display-serif" style="font-size: 1.9rem; color: #fff;">Engagement Blueprint</h3>
+              </div>
+
+              <div class="blueprint-kpis" style="margin-top: 1.25rem;">
+                <div class="blueprint-stat">
+                  <span class="blueprint-stat__label">Est. Investment</span>
+                  <div class="blueprint-stat__val" id="bpCost">$45k – $120k</div>
+                </div>
+                <div class="blueprint-stat">
+                  <span class="blueprint-stat__label">Delivery Horizon</span>
+                  <div class="blueprint-stat__val" id="bpWeeks">14 Wks</div>
+                </div>
+              </div>
+
+              <div class="blueprint-list" style="margin-top: 1.25rem;">
+                <div class="blueprint-row">
+                  <span>Selected Practices</span>
+                  <strong id="bpPracticesCount">1 Practice</strong>
+                </div>
+                <div class="blueprint-row">
+                  <span>Brief Cart Capabilities</span>
+                  <strong id="bpCartCount">0 Sub-Services</strong>
+                </div>
+                <div class="blueprint-row">
+                  <span>Recommended Squad</span>
+                  <strong id="bpSquad">1 Arch · 3 Eng · 1 QA</strong>
+                </div>
+                <div class="blueprint-row">
+                  <span>Delivery Model</span>
+                  <strong id="bpModel">Fixed-Scope Turnkey</strong>
+                </div>
+                <div class="blueprint-row">
+                  <span>Target Vertical</span>
+                  <strong id="bpIndustry">Mid-Market · Banking</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="blueprint-score">
+              <strong>DEEP-ANALYSIS TELEMETRY ACTIVE</strong>
+              <p style="margin-top: 0.35rem; opacity: 0.88;">
+                Every RFP submission captures selected services, calculated architecture, firmographics, and automated lead qualification score for your Google Sheets analytics dashboard.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04 // SELECTED TRANSFORMATION CASE STUDIES (OBSIDIAN EDITORIAL BAND)
+         ==================================================================== -->
+    <section class="section section--obsidian" id="case-studies">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">04 // SELECTED WORK &amp; PROOF</p>
+            <h2 class="display-serif h2">
+              Measured outcomes in <em>production</em> environments.
+            </h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="lead">
+              Inspect architectural blueprints, verified commercial metrics, and technology stacks from real enterprise transformations.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar reveal" id="caseStudyFilters"></div>
+        <div class="case-grid reveal" id="caseStudyGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         EXECUTIVE CLIENT VOICES & ENDORSEMENTS
+         ==================================================================== -->
+    <section class="section" id="client-voices">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">04B // CLIENT ENDORSEMENTS &amp; BOARD-LEVEL TRUST</p>
+            <h2 class="display-serif h2">
+              Trusted by CIOs, CTOs, and <em>operating</em> leaders worldwide.
+            </h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="lead">
+              Long-term enterprise relationships earned through transparent sprint telemetry, zero-surprise cutovers, and measurable P&amp;L impact.
+            </p>
+          </div>
+        </div>
+
+        <div class="voices-shell reveal" id="voicesShell">
+          <div class="voices-stage">
+            <div>
+              <span class="tag tag--vermilion" id="voiceOutcomeTag">4.2M Accounts · 99.99% Uptime</span>
+              <blockquote class="voices-quote" id="voiceQuoteText" style="margin-top: 1.4rem;"></blockquote>
+            </div>
+            <div class="voices-author-bar">
+              <div>
+                <div class="h4" id="voicePersonName"></div>
+                <div class="mono" style="font-size: 0.74rem; color: var(--ink-muted); margin-top: 0.2rem;" id="voicePersonRole"></div>
+              </div>
+              <div class="voices-controls">
+                <button type="button" class="voices-arrow" id="voicePrevBtn" aria-label="Previous client endorsement">&larr;</button>
+                <button type="button" class="voices-arrow" id="voiceNextBtn" aria-label="Next client endorsement">&rarr;</button>
+              </div>
+            </div>
+          </div>
+          <div class="voices-selector" id="voicesSelector"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05 // GLOBAL DELIVERY FOOTPRINT & LIVE REGIONAL CLOCKS
+         ==================================================================== -->
+    <section class="section section--paper" id="global-delivery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">05 // FOLLOW-THE-SUN DELIVERY ARCHITECTURE</p>
+            <h2 class="display-serif h2">
+              Local executive accountability, <em>global</em> engineering velocity.
+            </h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="lead">
+              Four interconnected regional hubs delivering onshore architectural leadership paired with high-throughput offshore engineering, 24/7 BPO operations, and physical print/packaging fulfillment.
+            </p>
+          </div>
+        </div>
+
+        <div class="footprint-grid reveal">
+          <div class="footprint-visual">
+            <div class="corridor-map-wrap">
+              <div class="corridor-map-head">
+                <span>LIVE DELIVERY CORRIDOR NETWORK</span>
+                <span id="activeHubBanner" style="color: #e6705e;">ACTIVE HUB: KARACHI &amp; LAHORE</span>
+              </div>
+              <svg class="corridor-svg" viewBox="0 0 560 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Global delivery hubs network map">
+                <!-- Subtle architectural lat/long grid -->
+                <g stroke="rgba(244,242,236,0.08)" stroke-width="1">
+                  <line x1="0" y1="45" x2="560" y2="45" />
+                  <line x1="0" y1="95" x2="560" y2="95" />
+                  <line x1="0" y1="145" x2="560" y2="145" />
+                  <line x1="140" y1="0" x2="140" y2="190" />
+                  <line x1="280" y1="0" x2="280" y2="190" />
+                  <line x1="420" y1="0" x2="420" y2="190" />
+                </g>
+                <!-- Stylized minimal landmass silhouettes -->
+                <path d="M55 62 L158 55 L178 92 L145 128 L108 118 L74 96 Z" fill="rgba(244,242,236,0.07)" stroke="rgba(244,242,236,0.14)" />
+                <path d="M262 42 L348 38 L368 78 L315 92 L268 78 Z" fill="rgba(244,242,236,0.07)" stroke="rgba(244,242,236,0.14)" />
+                <path d="M352 94 L424 92 L462 118 L434 152 L386 144 Z" fill="rgba(244,242,236,0.07)" stroke="rgba(244,242,236,0.14)" />
+                <!-- Global Delivery Corridor Arcs -->
+                <path d="M132 96 Q215 36 294 66" stroke="rgba(230,112,94,0.62)" stroke-width="1.4" stroke-dasharray="4 4" />
+                <path d="M294 66 Q350 68 392 122" stroke="rgba(230,112,94,0.62)" stroke-width="1.4" stroke-dasharray="4 4" />
+                <path d="M392 122 Q412 110 432 118" stroke="rgba(143,211,226,0.85)" stroke-width="1.6" />
+                <path d="M132 96 Q290 158 432 118" stroke="rgba(143,211,226,0.34)" stroke-width="1.1" stroke-dasharray="3 5" />
+                <!-- Interactive Beacons injected by js/app.js -->
+                <g id="corridorBeacons"></g>
+              </svg>
+            </div>
+            <div class="footprint-visual__img">
+              <img
+                src="assets/images/global-delivery.jpg"
+                alt="Senior multidisciplinary engineering and design team collaborating in a sunlit concrete studio"
+              />
+            </div>
+            <div class="footprint-visual__caption">
+              <div>
+                <span class="mono" style="font-size: 0.7rem; color: var(--ink-muted);">OVERLAP COVERAGE</span>
+                <div class="h3" style="margin-top: 0.2rem;">24/7</div>
+                <span style="font-size: 0.78rem; color: var(--ink-secondary);">NOC, SOC &amp; CX desks</span>
+              </div>
+              <div>
+                <span class="mono" style="font-size: 0.7rem; color: var(--ink-muted);">POD MOBILIZATION</span>
+                <div class="h3" style="margin-top: 0.2rem;">10 Days</div>
+                <span style="font-size: 0.78rem; color: var(--ink-secondary);">Vetted senior engineers</span>
+              </div>
+              <div>
+                <span class="mono" style="font-size: 0.7rem; color: var(--ink-muted);">COMPLIANCE</span>
+                <div class="h3" style="margin-top: 0.2rem;">ISO / SOC2</div>
+                <span style="font-size: 0.78rem; color: var(--ink-secondary);">GDPR, HIPAA &amp; PCI-DSS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hub-cards" id="globalHubsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06 // INSIGHTS, BRIEFINGS & EXECUTIVE WHITEPAPERS
+         ==================================================================== -->
+    <section class="section" id="insights">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">06 // RESEARCH &amp; ARCHITECTURAL BRIEFINGS</p>
+            <h2 class="display-serif h2">
+              Field notes from our <em>principal</em> engineers.
+            </h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="lead">
+              Technical monographs on ERP cutover governance, production AI unit economics, and unified digital-to-physical commerce.
+            </p>
+          </div>
+        </div>
+
+        <div class="insights-grid reveal" id="insightsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         07 // CAREERS & GLOBAL TALENT PORTAL
+         ==================================================================== -->
+    <section class="section section--paper" id="careers">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">07 // CAREERS AT YN TECHNOLOGY</p>
+            <h2 class="display-serif h2">
+              Build systems where <em>craft</em> and scale intersect.
+            </h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="lead">
+              We hire autonomous engineers, functional ERP consultants, security researchers, creative directors, and operational leaders across our global hubs.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar reveal" id="careerFilters"></div>
+        <div class="careers-list reveal" id="careersList"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         08 // EXECUTIVE CONSULTATION & DEEP-ANALYSIS INTAKE
+         ==================================================================== -->
+    <section class="section section--sand" id="consultation">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">08 // DIRECT EXECUTIVE CONSULTATION</p>
+            <h2 class="display-serif h2">
+              Brief our partners on your <em>next</em> mandate.
+            </h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="lead">
+              Whether modernizing a legacy banking core, launching an e-commerce + packaging line, or scaling a 20-engineer delivery pod, your submission routes directly to the relevant practice lead and logs into your Google Sheet.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-layout reveal">
+          <div class="contact-briefing-box">
+            <div>
+              <span class="tag tag--petroleum">STRUCTURED INTAKE SLA</span>
+              <h3 class="h3" style="margin-top: 0.9rem;">What happens after you submit</h3>
+            </div>
+
+            <div class="sla-list">
+              <div class="sla-item">
+                <span class="sla-item__idx">01</span>
+                <div class="sla-item__text">
+                  <strong>Instant Reference ID &amp; Deep-Analysis Logging</strong>
+                  <span>Your request receives a unique tracking ID and is structured into Google Sheets with firmographic &amp; technical classification.</span>
+                </div>
+              </div>
+              <div class="sla-item">
+                <span class="sla-item__idx">02</span>
+                <div class="sla-item__text">
+                  <strong>Practice Architect Assignment (&lt; 4 Hours)</strong>
+                  <span>No generic sales scripts—your brief goes straight to a senior engineer or ERP/commerce lead matching your stack.</span>
+                </div>
+              </div>
+              <div class="sla-item">
+                <span class="sla-item__idx">03</span>
+                <div class="sla-item__text">
+                  <strong>NDA &amp; Architectural Scoping Session</strong>
+                  <span>Mutual NDA executed upfront, followed by a 45-minute technical discovery and delivery roadmap proposal.</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">DIRECT PRACTICE DESKS</p>
+              <p style="font-size: 0.9rem; margin-top: 0.35rem; font-weight: 600;">enterprise@yntechnology.com</p>
+              <p style="font-size: 0.84rem; color: var(--ink-secondary); margin-top: 0.25rem;">
+                Karachi · Dubai · London · Dallas
+              </p>
+            </div>
+          </div>
+
+          <form class="form-card" id="consultationForm">
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="conName">Full Name <span>*</span></label>
+                <input class="form-input" id="conName" name="fullName" type="text" required placeholder="Full name" />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="conEmail">Corporate Email <span>*</span></label>
+                <input class="form-input" id="conEmail" name="workEmail" type="email" required placeholder="you@company.com" />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="conPhone">Phone / Direct Line</label>
+                <input class="form-input" id="conPhone" name="phone" type="tel" placeholder="+1 / +44 / +971 / +92" />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="conCompany">Company / Organization <span>*</span></label>
+                <input class="form-input" id="conCompany" name="companyName" type="text" required placeholder="Organization name" />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="conTitle">Job Title</label>
+                <input class="form-input" id="conTitle" name="jobTitle" type="text" placeholder="e.g. CIO, VP Product, Founder" />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="conSize">Company Size <span>*</span></label>
+                <select class="form-select" id="conSize" name="companySize" required>
+                  <option value="Enterprise (1,000+ employees)">Enterprise (1,000+ employees)</option>
+                  <option value="Upper Mid-Market (250–999)">Upper Mid-Market (250–999)</option>
+                  <option value="Mid-Market (50–249)" selected>Mid-Market (50–249)</option>
+                  <option value="Growth / Startup (1–49)">Growth / Startup (1–49)</option>
+                  <option value="Public Sector / Government">Public Sector / Government</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="conIndustry">Industry Vertical <span>*</span></label>
+                <select class="form-select" id="conIndustry" name="industry" required>
+                  <option value="Banking & Financial Services">Banking &amp; Financial Services</option>
+                  <option value="Telecommunications & Media">Telecommunications &amp; Media</option>
+                  <option value="Retail, E-Commerce & CPG">Retail, E-Commerce &amp; CPG</option>
+                  <option value="Healthcare & Life Sciences">Healthcare &amp; Life Sciences</option>
+                  <option value="Real Estate & PropTech">Real Estate &amp; PropTech</option>
+                  <option value="Public Sector & GovTech">Public Sector &amp; GovTech</option>
+                  <option value="Energy, Utilities & Manufacturing">Energy, Utilities &amp; Manufacturing</option>
+                  <option value="Education & EdTech">Education &amp; EdTech</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="conBudget">Estimated Budget Band</label>
+                <select class="form-select" id="conBudget" name="budgetBand">
+                  <option value="Under $25k">Under $25k</option>
+                  <option value="$25k – $50k">$25k – $50k</option>
+                  <option value="$50k – $150k" selected>$50k – $150k</option>
+                  <option value="$150k – $350k">$150k – $350k</option>
+                  <option value="$350k – $1M+">$350k – $1M+</option>
+                </select>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label class="form-label">Select Practice Areas of Interest</label>
+                <div class="checkbox-chips" id="consultationPracticeChips"></div>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label class="form-label" for="conDesc">Project Objectives &amp; Technical Requirements <span>*</span></label>
+                <textarea
+                  class="form-textarea"
+                  id="conDesc"
+                  name="projectDescription"
+                  required
+                  placeholder="Describe your target architecture, business outcomes, timeline, or staff augmentation roles..."
+                ></textarea>
+              </div>
+
+              <div class="form-field form-field--full" style="flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                <span class="form-hint">Protected under standard mutual confidentiality · Logged to Google Sheets</span>
+                <button type="submit" class="btn btn--vermilion btn--lg" id="consultationSubmitBtn">
+                  <span>Submit Executive Brief</span>
+                  <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       OBSIDIAN ARCHITECTURAL FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#top" class="brand-mark">
+            <span class="footer-logo-badge">
+              <img src="assets/images/yn-logo.jpg" alt="YN Technology Logo" />
+            </span>
+            <span class="brand-mark__text">
+              <span class="brand-mark__name" style="color: #ffffff;">YN Technology</span>
+              <span class="brand-mark__sub" style="color: var(--ink-on-dark-muted);">Global Systems &amp; Digital</span>
+            </span>
+          </a>
+          <p style="margin-top: 1.15rem; font-size: 0.88rem; color: var(--ink-on-dark-secondary); max-width: 38ch;">
+            Enterprise engineering, Microsoft 365 &amp; Azure Cloud, ERP/CRM transformation, applied intelligence, unified commerce, structural packaging, BPO, and dedicated global squads.
+          </p>
+
+          <form class="newsletter-form" id="newsletterForm">
+            <label for="newsletterEmail" class="sr-only">Work email for quarterly architectural briefings</label>
+            <input
+              type="email"
+              id="newsletterEmail"
+              required
+              placeholder="Subscribe to Quarterly Architecture Briefings"
+            />
+            <button type="submit" class="btn btn--vermilion btn--sm">Subscribe</button>
+          </form>
+        </div>
+
+        <div>
+          <h4 class="footer-col__title">Core Practices</h4>
+          <ul class="footer-links">
+            <li><a href="#capabilities" data-jump-practice="digital-engineering">Digital &amp; Mobile Engineering</a></li>
+            <li><a href="#capabilities" data-jump-practice="microsoft-azure-m365">Microsoft 365 &amp; Azure Cloud</a></li>
+            <li><a href="#capabilities" data-jump-practice="enterprise-platforms">SAP, Dynamics &amp; Salesforce</a></li>
+            <li><a href="#capabilities" data-jump-practice="data-applied-ai">Data Mesh &amp; Applied AI</a></li>
+            <li><a href="#capabilities" data-jump-practice="cloud-cybersecurity">Multi-Cloud &amp; Cybersecurity</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col__title">Commerce, Growth &amp; Ops</h4>
+          <ul class="footer-links">
+            <li><a href="#capabilities" data-jump-practice="commerce-packaging">Commerce &amp; Structural Packaging</a></li>
+            <li><a href="#capabilities" data-jump-practice="growth-creative">Growth SEO, Paid &amp; Creative</a></li>
+            <li><a href="#capabilities" data-jump-practice="bpo-cx">BPO, CX, Finance &amp; LPO/RPO</a></li>
+            <li><a href="#capabilities" data-jump-practice="staff-augmentation">Dedicated Pods &amp; BOT Hubs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col__title">Client Workspace</h4>
+          <ul class="footer-links">
+            <li><a href="#workbench">Solution Scope Estimator</a></li>
+            <li><button type="button" data-open-drawer="trackerDrawer">Client Request Tracker</button></li>
+            <li><button type="button" data-open-modal="dataConsoleModal">Google Sheets Data Console</button></li>
+            <li><a href="#careers">Global Open Roles</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="footerYear">2026</span> YN Technology. All rights reserved. Pure HTML · CSS · Vanilla JS Architecture.</span>
+        <div class="footer-bottom__actions">
+          <button type="button" class="utility-bar__btn" data-open-modal="dataConsoleModal">
+            Sheets Sync Console (Ctrl+Shift+D)
+          </button>
+          <span>ISO 27001 · SOC 2 · GDPR Ready</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       BACKDROP & SLIDE-OVER DRAWERS / MODALS
+       ====================================================================== -->
+  <div class="overlay-backdrop" id="overlayBackdrop"></div>
+
+  <!-- DRAWER 1: PROJECT BRIEF CART & CLIENT REQUEST TRACKER -->
+  <aside class="drawer" id="trackerDrawer" aria-label="Project Brief and Request Tracker" aria-hidden="true">
+    <div class="drawer__head">
+      <div>
+        <span class="mono" style="font-size: 0.68rem; color: var(--accent-vermilion);">CLIENT WORKSPACE</span>
+        <h3 class="h4">Project Brief &amp; Request Tracker</h3>
+      </div>
+      <button type="button" class="icon-close" data-close-all aria-label="Close drawer">&times;</button>
+    </div>
+
+    <div class="drawer__body">
+      <!-- Active Brief Builder Cart -->
+      <div>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+          <h4 class="h4" style="font-size: 0.95rem;">Selected Capabilities (<span id="drawerCartCount">0</span>)</h4>
+          <button type="button" class="btn btn--ghost btn--sm" id="clearBriefCartBtn">Clear</button>
+        </div>
+        <div id="drawerBriefList"></div>
+      </div>
+
+      <!-- Lookup by Reference ID -->
+      <div style="padding-top: 1.25rem; border-top: 1px solid var(--line-light);">
+        <h4 class="h4" style="font-size: 0.95rem; margin-bottom: 0.6rem;">Track Submission by Reference ID</h4>
+        <form id="trackerLookupForm" style="display: flex; gap: 0.5rem;">
+          <input
+            type="text"
+            class="form-input"
+            id="trackerLookupInput"
+            placeholder="e.g. YNT-RFP-2026-4812"
+            style="font-family: var(--font-mono); font-size: 0.82rem;"
+          />
+          <button type="submit" class="btn btn--primary btn--sm">Lookup</button>
+        </form>
+        <div id="trackerLookupResult" style="margin-top: 0.9rem;"></div>
+      </div>
+
+      <!-- Recent Local Submissions -->
+      <div style="padding-top: 1.25rem; border-top: 1px solid var(--line-light);">
+        <h4 class="h4" style="font-size: 0.95rem; margin-bottom: 0.75rem;">Your Recent Submissions</h4>
+        <div id="trackerRecentList" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
+      </div>
+    </div>
+
+    <div class="drawer__foot">
+      <button type="button" class="btn btn--outline btn--sm" data-open-modal="dataConsoleModal">
+        Google Sheets Console
+      </button>
+      <a href="#workbench" class="btn btn--vermilion btn--sm" data-close-all>
+        Load Into Scope Estimator
+      </a>
+    </div>
+  </aside>
+
+  <!-- DRAWER 2: CAREER APPLICATION DRAWER -->
+  <aside class="drawer" id="careerDrawer" aria-label="Apply for Role" aria-hidden="true">
+    <div class="drawer__head">
+      <div>
+        <span class="mono" style="font-size: 0.68rem; color: var(--accent-petroleum);">TALENT PIPELINE</span>
+        <h3 class="h4" id="careerDrawerRoleTitle">Role Application</h3>
+      </div>
+      <button type="button" class="icon-close" data-close-all aria-label="Close drawer">&times;</button>
+    </div>
+
+    <div class="drawer__body">
+      <p class="form-hint" id="careerDrawerRoleMeta"></p>
+      <form id="careerApplicationForm" class="form-grid" style="grid-template-columns: 1fr;">
+        <input type="hidden" id="careerRoleInput" name="roleApplied" />
+        <div class="form-field">
+          <label class="form-label" for="carName">Full Name <span>*</span></label>
+          <input class="form-input" id="carName" name="fullName" type="text" required />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="carEmail">Email Address <span>*</span></label>
+          <input class="form-input" id="carEmail" name="workEmail" type="email" required />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="carPhone">Phone / WhatsApp <span>*</span></label>
+          <input class="form-input" id="carPhone" name="phone" type="tel" required />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="carRegion">Current City &amp; Country <span>*</span></label>
+          <input class="form-input" id="carRegion" name="countryRegion" type="text" required placeholder="e.g. Karachi, Pakistan" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="carPortfolio">LinkedIn / GitHub / Portfolio URL <span>*</span></label>
+          <input class="form-input" id="carPortfolio" name="portfolioUrl" type="url" required placeholder="https://linkedin.com/in/..." />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="carNotes">Summary of Experience &amp; Notice Period</label>
+          <textarea class="form-textarea" id="carNotes" name="projectDescription" placeholder="Years of experience, key systems delivered, current notice period..."></textarea>
+        </div>
+        <button type="submit" class="btn btn--vermilion">Submit Application to Talent Sheet</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- DRAWER 3: MOBILE NAVIGATION DRAWER -->
+  <aside class="drawer" id="mobileNavDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer__head">
+      <span class="brand-mark">
+        <span class="brand-mark__logo-wrap" style="width: 34px; height: 34px;">
+          <img src="assets/images/yn-logo-mark.png" alt="YN Technology" class="brand-mark__img" />
+        </span>
+        <span class="brand-mark__name">YN Technology</span>
+      </span>
+      <button type="button" class="icon-close" data-close-all aria-label="Close navigation">&times;</button>
+    </div>
+    <div class="drawer__body">
+      <nav class="mobile-nav-list">
+        <a href="#capabilities" data-close-all>Capabilities (9 Practices)</a>
+        <a href="#industries" data-close-all>Industries</a>
+        <a href="#workbench" data-close-all>Solution Scope Estimator</a>
+        <a href="#case-studies" data-close-all>Case Studies</a>
+        <a href="#global-delivery" data-close-all>Global Delivery Hubs</a>
+        <a href="#insights" data-close-all>Insights &amp; Whitepapers</a>
+        <a href="#careers" data-close-all>Careers</a>
+        <a href="#consultation" data-close-all>Executive Consultation</a>
+        <button type="button" data-open-modal="searchModal">Global Search</button>
+        <button type="button" data-open-modal="dataConsoleModal">Google Sheets Data Console</button>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- MODAL 1: GLOBAL COMMAND SEARCH (CTRL+K) -->
+  <div class="modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Global Search">
+    <div class="modal__panel" style="width: min(680px, 100%);">
+      <div class="cmd-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+        <input
+          type="text"
+          class="cmd-input"
+          id="globalSearchInput"
+          placeholder="Search SAP, mobile apps, packaging, BPO, case studies, open roles..."
+          autocomplete="off"
+        />
+        <button type="button" class="icon-close" data-close-all aria-label="Close search">&times;</button>
+      </div>
+      <div class="cmd-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CASE STUDY EXECUTIVE DOSSIER -->
+  <div class="modal" id="caseStudyModal" role="dialog" aria-modal="true" aria-label="Case Study Dossier">
+    <div class="modal__panel">
+      <div class="modal__head">
+        <div>
+          <span class="mono" style="font-size: 0.7rem; color: var(--accent-vermilion);" id="csModalMeta"></span>
+          <h3 class="h4" id="csModalTitle"></h3>
+        </div>
+        <button type="button" class="icon-close" data-close-all aria-label="Close dossier">&times;</button>
+      </div>
+      <div class="modal__body" id="csModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: INSIGHT READER & GATED WHITEPAPER DOWNLOAD -->
+  <div class="modal" id="insightModal" role="dialog" aria-modal="true" aria-label="Executive Briefing">
+    <div class="modal__panel">
+      <div class="modal__head">
+        <div>
+          <span class="mono" style="font-size: 0.7rem; color: var(--accent-petroleum);" id="insModalMeta"></span>
+          <h3 class="h4" id="insModalTitle"></h3>
+        </div>
+        <button type="button" class="icon-close" data-close-all aria-label="Close briefing">&times;</button>
+      </div>
+      <div class="modal__body" id="insModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: GOOGLE SHEETS & DEEP-ANALYSIS DATA CONSOLE (CTRL+SHIFT+D) -->
+  <div class="modal" id="dataConsoleModal" role="dialog" aria-modal="true" aria-label="Google Sheets Deep Analysis Console">
+    <div class="modal__panel" style="width: min(1040px, 100%);">
+      <div class="modal__head">
+        <div>
+          <span class="mono" style="font-size: 0.7rem; color: var(--accent-petroleum);">GOOGLE SHEETS DATA STORE &amp; DEEP ANALYSIS</span>
+          <h3 class="h4">Customer Telemetry, Lead Scoring &amp; Sync Bridge</h3>
+        </div>
+        <button type="button" class="icon-close" data-close-all aria-label="Close console">&times;</button>
+      </div>
+      <div class="modal__body">
+        <div class="form-card" style="padding: 1.25rem; background-color: var(--bg-canvas);">
+          <div style="display: flex; align-items: flex-end; gap: 0.75rem; flex-wrap: wrap;">
+            <div class="form-field" style="flex: 1; min-width: 260px;">
+              <label class="form-label" for="sheetsUrlInput">Google Apps Script Web App URL (from GOOGLE_SHEETS_SETUP.md)</label>
+              <input
+                type="url"
+                class="form-input"
+                id="sheetsUrlInput"
+                placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                style="background-color: #ffffff; font-family: var(--font-mono); font-size: 0.8rem;"
+              />
+            </div>
+            <button type="button" class="btn btn--primary" id="saveSheetsUrlBtn">Save &amp; Connect</button>
+            <button type="button" class="btn btn--vermilion" id="syncPendingBtn">Sync Pending to Sheet</button>
+            <button type="button" class="btn btn--outline" id="exportCsvBtn">Export CSV</button>
+            <a
+              href="https://docs.google.com/spreadsheets/d/1bvpdz4IWHzerEdtES4GGh2nDO_LE7V-UtYiIlkSDZzI/edit"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline"
+              id="openLiveSheetLink"
+            >Open Google Sheet &nearr;</a>
+          </div>
+          <p class="form-hint" id="sheetsConsoleStatus" style="margin-top: 0.65rem;"></p>
+        </div>
+
+        <div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+            <h4 class="h4" style="font-size: 0.95rem;">Captured Deep-Analysis Customer Records</h4>
+            <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);" id="consoleRecordStats"></span>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ref ID</th>
+                  <th>Type</th>
+                  <th>Lead Score</th>
+                  <th>Tier</th>
+                  <th>Customer / Company</th>
+                  <th>Scope &amp; Budget</th>
+                  <th>Time On Site</th>
+                  <th>Sections &amp; Practices Viewed</th>
+                  <th>Sync</th>
+                </tr>
+              </thead>
+              <tbody id="consoleTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST STACK -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- PURE VANILLA JS MODULES (ZERO FRAMEWORKS) -->
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/sheets-store.js"></script>
+  <script src="js/estimator.js"></script>
+  <script src="js/hero-motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

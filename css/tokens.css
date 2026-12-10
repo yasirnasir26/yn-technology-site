@@ -1,0 +1,96 @@
+/* ==========================================================================
+   YN TECHNOLOGY — DESIGN TOKENS v2 (FLAGSHIP EDITORIAL EDITION)
+   ========================================================================== */
+
+:root {
+  /* Surface Palette — Warm Museum Alabaster & Matte Architectural Obsidian */
+  --bg-canvas: #f6f4ee;
+  --bg-paper: #ffffff;
+  --bg-sand: #ede9df;
+  --bg-stone: #e3ddd0;
+  --bg-obsidian: #101315;
+  --bg-charcoal: #171b1f;
+  --bg-slate: #21272d;
+
+  /* Ink Palette */
+  --ink-primary: #121518;
+  --ink-secondary: #3c444b;
+  --ink-muted: #656e76;
+  --ink-subtle: #889199;
+  --ink-on-dark: #f4f2ec;
+  --ink-on-dark-secondary: #c2c8ce;
+  --ink-on-dark-muted: #87919b;
+
+  /* Signature Brand Accents — Swiss Signal Vermilion, Petroleum Teal & Warm Brass */
+  --accent-vermilion: #c63a27;
+  --accent-vermilion-hover: #a32c1c;
+  --accent-vermilion-soft: rgba(198, 58, 39, 0.08);
+  --accent-vermilion-glow: rgba(198, 58, 39, 0.22);
+  --accent-petroleum: #0d4b5a;
+  --accent-petroleum-hover: #083742;
+  --accent-petroleum-soft: rgba(13, 75, 90, 0.08);
+  --accent-brass: #a17f3d;
+  --accent-brass-soft: rgba(161, 127, 61, 0.14);
+  --status-success: #1b6b4a;
+  --status-warning: #b06d1a;
+  --status-error: #b42318;
+
+  /* Structural Hairlines */
+  --line-light: #dad4c7;
+  --line-strong: #bab1a0;
+  --line-dark: rgba(244, 242, 236, 0.13);
+  --line-dark-strong: rgba(244, 242, 236, 0.28);
+
+  /* Typography */
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: clamp(2.4rem, 4.6vw, 4.35rem);
+  --text-hero: clamp(2.65rem, 5vw, 4.65rem);
+
+  /* Spacing & Layout */
+  --container-max: 1400px;
+  --gutter: clamp(1rem, 3.2vw, 3rem);
+  --section-py: clamp(4.25rem, 7.5vw, 7.5rem);
+  --header-height: 76px;
+
+  /* Geometry — Machined Precision */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Elevation — Layered Luxury Editorial Depth */
+  --shadow-subtle: 0 1px 2px rgba(16, 19, 21, 0.05);
+  --shadow-card: 0 10px 28px rgba(16, 19, 21, 0.06), 0 1px 3px rgba(16, 19, 21, 0.04);
+  --shadow-card-hover: 0 22px 48px rgba(16, 19, 21, 0.12), 0 4px 12px rgba(16, 19, 21, 0.06);
+  --shadow-panel: 0 24px 56px rgba(16, 19, 21, 0.12), 0 2px 8px rgba(16, 19, 21, 0.05);
+  --shadow-modal: 0 32px 84px rgba(10, 12, 14, 0.36);
+
+  /* Luxury Easing Curves */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 180ms;
+  --t-base: 320ms;
+  --t-slow: 640ms;
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-sticky: 40;
+  --z-header: 100;
+  --z-megamenu: 110;
+  --z-drawer: 200;
+  --z-modal: 250;
+  --z-toast: 300;
+  --z-cursor: 400;
+}
