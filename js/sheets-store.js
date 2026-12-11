@@ -8,8 +8,20 @@
 window.YN_SHEETS = (function () {
   const CFG = window.YN_CONFIG;
 
+  function safeGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function safeSet(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) { /* ignore storage restrictions */ }
+  }
+
+  function safeRemove(key) {
+    try { localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+
   function getActiveEndpoint() {
-    const saved = localStorage.getItem(CFG.STORAGE_KEYS.CUSTOM_ENDPOINT);
+    const saved = safeGet(CFG.STORAGE_KEYS.CUSTOM_ENDPOINT);
     if (saved && saved.trim()) return saved.trim();
     return (CFG.GOOGLE_SHEETS_WEB_APP_URL || '').trim();
   }
@@ -17,16 +29,16 @@ window.YN_SHEETS = (function () {
   function setCustomEndpoint(url) {
     const clean = (url || '').trim();
     if (clean) {
-      localStorage.setItem(CFG.STORAGE_KEYS.CUSTOM_ENDPOINT, clean);
+      safeSet(CFG.STORAGE_KEYS.CUSTOM_ENDPOINT, clean);
     } else {
-      localStorage.removeItem(CFG.STORAGE_KEYS.CUSTOM_ENDPOINT);
+      safeRemove(CFG.STORAGE_KEYS.CUSTOM_ENDPOINT);
     }
     updateSyncStatusBadges();
   }
 
   function isLiveConnected() {
     const url = getActiveEndpoint();
-    return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(url);
+    return /^https:\/\/script\.google\.com\/.*\/s\/.+\/exec/i.test(url);
   }
 
   function generateReferenceId(prefix) {
@@ -37,7 +49,7 @@ window.YN_SHEETS = (function () {
 
   function getLocalRecords() {
     try {
-      const raw = localStorage.getItem(CFG.STORAGE_KEYS.SUBMISSIONS);
+      const raw = safeGet(CFG.STORAGE_KEYS.SUBMISSIONS);
       return raw ? JSON.parse(raw) : [];
     } catch (e) {
       return [];
@@ -45,11 +57,7 @@ window.YN_SHEETS = (function () {
   }
 
   function saveLocalRecords(records) {
-    try {
-      localStorage.setItem(CFG.STORAGE_KEYS.SUBMISSIONS, JSON.stringify(records));
-    } catch (e) {
-      console.warn('Local mirror storage quota reached:', e);
-    }
+    safeSet(CFG.STORAGE_KEYS.SUBMISSIONS, JSON.stringify(records));
   }
 
   /**
@@ -75,17 +83,23 @@ window.YN_SHEETS = (function () {
     const scoring = window.YN_ANALYTICS.computeLeadScore(data);
     const submissionId = data.submissionId || generateReferenceId(prefixMap[formType] || 'REQ');
 
+    // Protect Google Sheets from interpreting phone numbers (e.g. "+971...") or text starting with =, +, -, @ as formulas
+    const sanitizeForSheet = (val) => {
+      const s = String(val ?? '').trim();
+      return /^[=+\-@]/.test(s) ? "'" + s : s;
+    };
+
     const record = {
       submissionId,
       timestampISO: new Date().toISOString(),
       formType,
       status: 'Received — Initial Technical Triage',
       // Firmographics
-      fullName: data.fullName || '',
-      workEmail: data.workEmail || '',
-      phone: data.phone || '',
-      companyName: data.companyName || '',
-      jobTitle: data.jobTitle || '',
+      fullName: sanitizeForSheet(data.fullName),
+      workEmail: sanitizeForSheet(data.workEmail),
+      phone: sanitizeForSheet(data.phone),
+      companyName: sanitizeForSheet(data.companyName),
+      jobTitle: sanitizeForSheet(data.jobTitle),
       companySize: data.companySize || '',
       industry: data.industry || '',
       countryRegion: data.countryRegion || '',
@@ -143,23 +157,34 @@ window.YN_SHEETS = (function () {
    * Uses text/plain CORS-safe POST so browser preflight never blocks static frontend hosting.
    */
   async function postToAppsScript(endpoint, record) {
-    const payload = {
+    const bodyStr = JSON.stringify({
       token: CFG.SHARED_SECRET_TOKEN,
       action: 'ingest',
       record
-    };
-
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: {
-        'Content-Type': 'text/plain;charset=utf-8'
-      },
-      body: JSON.stringify(payload)
     });
 
-    // Note: Apps Script with no-cors returns an opaque response (status 0) on success.
-    return res;
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        mode: 'no-cors',
+        redirect: 'follow',
+        keepalive: true,
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: bodyStr
+      });
+      return res;
+    } catch (err) {
+      if (navigator.sendBeacon) {
+        const ok = navigator.sendBeacon(
+          endpoint,
+          new Blob([bodyStr], { type: 'text/plain;charset=utf-8' })
+        );
+        if (ok) return { ok: true, via: 'beacon' };
+      }
+      throw err;
+    }
   }
 
   /**
@@ -260,17 +285,13 @@ window.YN_SHEETS = (function () {
   }
 
   function updateSyncStatusBadges() {
-    const connected = isLiveConnected();
-    const records = getLocalRecords();
-    const pending = records.filter((r) => r.syncStatus !== 'synced_google_sheets').length;
-
-    const dot = document.getElementById('sheetStatusDot');
-    const label = document.getElementById('sheetStatusText');
-    if (dot && label) {
-      dot.classList.toggle('status-dot--local', !connected);
-      label.textContent = connected
-        ? `Google Sheets Live · ${records.length} Logged`
-        : `Sheets Ready (Local Mirror · ${pending} Queued)`;
+    // Public UI intentionally keeps backend storage invisible to visitors.
+    // Silently auto-flush any retry-queued records whenever a live endpoint is configured.
+    if (isLiveConnected()) {
+      const pending = getLocalRecords().some((r) => r.syncStatus !== 'synced_google_sheets');
+      if (pending) {
+        syncPendingQueue().catch(() => {});
+      }
     }
   }
 

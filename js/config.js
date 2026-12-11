@@ -15,7 +15,7 @@ window.YN_CONFIG = {
   COMPANY_NAME: 'YN Technology',
   GOOGLE_SHEET_ID: '1bvpdz4IWHzerEdtES4GGh2nDO_LE7V-UtYiIlkSDZzI',
   GOOGLE_SHEET_DISPLAY_URL: 'https://docs.google.com/spreadsheets/d/1bvpdz4IWHzerEdtES4GGh2nDO_LE7V-UtYiIlkSDZzI/edit',
-  GOOGLE_SHEETS_WEB_APP_URL: '', // Paste your deployed Apps Script https://script.google.com/macros/s/.../exec URL here
+  GOOGLE_SHEETS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbxGOBCfztV-dOSShloqZtcxbkzG8QkR1tDs6vbR9YJVnoRgTf8QZ42X0Veiuxo7VdMQrg/exec',
   SHARED_SECRET_TOKEN: 'YNT-DEEP-ANALYTICS-2026', // Must match Code.gs SHARED_TOKEN
   ENABLE_BEHAVIORAL_TELEMETRY: true,
   STORAGE_KEYS: {

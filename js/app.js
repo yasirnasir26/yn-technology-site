@@ -29,7 +29,9 @@ window.YN_APP = (function () {
   }
 
   function saveBriefCart() {
-    localStorage.setItem(CFG.STORAGE_KEYS.BRIEF_CART, JSON.stringify(briefCart));
+    try {
+      localStorage.setItem(CFG.STORAGE_KEYS.BRIEF_CART, JSON.stringify(briefCart));
+    } catch (e) { /* ignore storage restrictions */ }
     window.YN_ANALYTICS.setBriefItems(briefCart);
     updateBriefBadges();
     if (window.YN_ESTIMATOR) window.YN_ESTIMATOR.syncWithBriefCart(briefCart);
@@ -811,7 +813,7 @@ window.YN_APP = (function () {
         <span class="tag tag--vermilion">EXECUTIVE MONOGRAPH DOWNLOAD</span>
         <h4 class="h4" style="margin-top: 0.65rem;">Download Full Architecture Checklist (${ins.whitepaperCode})</h4>
         <p class="form-hint" style="margin-top: 0.25rem; margin-bottom: 1rem;">
-          Enter your work email to download the complete executive summary file and register your interest in our Google Sheets research log.
+          Enter your work email to download the complete executive summary file directly.
         </p>
         <div class="form-grid">
           <div class="form-field">
@@ -982,7 +984,9 @@ window.YN_APP = (function () {
     document.getElementById('consultationForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('consultationSubmitBtn');
+      const banner = document.getElementById('consultationSuccessBanner');
       btn.disabled = true;
+      btn.querySelector('span').textContent = 'Submitting...';
 
       const fd = new FormData(e.target);
       const saved = await window.YN_SHEETS.submitRecord('consultation', {
@@ -1000,17 +1004,29 @@ window.YN_APP = (function () {
       });
 
       btn.disabled = false;
+      btn.querySelector('span').textContent = 'Submit Executive Brief';
       e.target.reset();
       selectedConsultationPractices.clear();
       renderConsultationPracticeChips();
+      renderTrackerDrawer();
+
+      if (banner) {
+        banner.hidden = false;
+        banner.innerHTML = `
+          <div>
+            <div class="inline-success-banner__title">&#10003; Form Submitted Successfully</div>
+            <div class="inline-success-banner__msg">
+              Thank you. Your executive brief has been received under Reference ID <strong class="mono">${escapeHtml(saved.submissionId)}</strong>. Our practice lead will respond within 4 business hours.
+            </div>
+          </div>
+        `;
+      }
 
       showToast(
-        `Executive Brief Received (${saved.submissionId})`,
-        `Qualification: ${saved.leadScore}/100 (${saved.leadTier}). Stored for Google Sheets analysis.`,
+        'Form Submitted Successfully',
+        `Reference ID: ${saved.submissionId}. Our team will get back to you shortly.`,
         true
       );
-      renderTrackerDrawer();
-      openDrawer('trackerDrawer');
     });
 
     // Career Application Form
@@ -1028,7 +1044,7 @@ window.YN_APP = (function () {
       });
       e.target.reset();
       closeAllOverlays();
-      showToast('Application Submitted', `Candidate Reference: ${saved.submissionId} logged to Careers sheet.`, true);
+      showToast('Application Submitted', `Candidate Reference: ${saved.submissionId}. Our global talent team will review your profile shortly.`, true);
     });
 
     // Footer Newsletter Form
@@ -1041,7 +1057,7 @@ window.YN_APP = (function () {
         projectDescription: 'Quarterly Architecture Briefings Newsletter Subscription'
       });
       input.value = '';
-      showToast('Subscribed to Briefings', `Reference ${saved.submissionId} logged to Content sheet.`, true);
+      showToast('Subscribed to Briefings', `Confirmed for YN Technology Quarterly Briefings (${saved.submissionId}).`, true);
     });
   }
 
@@ -1097,13 +1113,11 @@ window.YN_APP = (function () {
           <div class="submission-card">
             <div class="submission-card__head">
               <span class="mono" style="font-size: 0.76rem; font-weight: 600; color: var(--accent-vermilion);">${escapeHtml(r.submissionId)}</span>
-              <span class="tag ${r.syncStatus === 'synced_google_sheets' ? 'tag--petroleum' : ''}">
-                ${r.syncStatus === 'synced_google_sheets' ? 'Synced to Sheet' : 'Local Queue'}
-              </span>
+              <span class="tag tag--petroleum">Received · Under Review</span>
             </div>
             <div style="font-size: 0.84rem; font-weight: 600;">${escapeHtml(r.companyName || r.fullName || r.workEmail)}</div>
             <div class="mono" style="font-size: 0.7rem; color: var(--ink-muted);">
-              ${escapeHtml(r.formType.toUpperCase())} · Score ${r.leadScore}/100 · ${new Date(r.timestampISO).toLocaleString()}
+              ${escapeHtml(r.formType.replace('_', ' ').toUpperCase())} · ${new Date(r.timestampISO).toLocaleString()}
             </div>
             <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
               <button type="button" class="btn btn--outline btn--sm" data-dl-brief="${escapeHtml(r.submissionId)}">
@@ -1130,8 +1144,7 @@ window.YN_APP = (function () {
       '==================================================',
       `Reference ID:        ${rec.submissionId}`,
       `Submitted At:        ${rec.timestampISO}`,
-      `Submission Type:     ${rec.formType}`,
-      `Qualification Score: ${rec.leadScore}/100 (${rec.leadTier})`,
+      `Submission Type:     ${rec.formType.replace('_', ' ').toUpperCase()}`,
       `Status:              ${rec.status}`,
       '',
       'CLIENT DETAILS',
@@ -1175,11 +1188,11 @@ window.YN_APP = (function () {
       const resultEl = document.getElementById('trackerLookupResult');
       if (!input || !resultEl) return;
 
-      resultEl.innerHTML = `<p class="form-hint">Querying workspace &amp; Google Sheets...</p>`;
+      resultEl.innerHTML = `<p class="form-hint">Checking mandate status...</p>`;
       const found = await window.YN_SHEETS.lookupSubmission(input.value);
 
       if (!found) {
-        resultEl.innerHTML = `<div class="submission-card"><p class="form-hint">No record found for <strong>${escapeHtml(input.value)}</strong>. Verify your Reference ID or ensure your Google Sheet Web App is connected.</p></div>`;
+        resultEl.innerHTML = `<div class="submission-card"><p class="form-hint">No active record found for <strong>${escapeHtml(input.value)}</strong>. Please verify your Reference ID or email enterprise@yntechnology.com.</p></div>`;
         return;
       }
 
@@ -1187,11 +1200,11 @@ window.YN_APP = (function () {
         <div class="submission-card" style="border-color: var(--accent-petroleum);">
           <div class="submission-card__head">
             <strong class="mono">${escapeHtml(found.submissionId)}</strong>
-            <span class="tag tag--petroleum">${escapeHtml(found.status || 'Active')}</span>
+            <span class="tag tag--petroleum">${escapeHtml(found.status || 'Received · Under Review')}</span>
           </div>
           <div style="font-size: 0.84rem;"><strong>${escapeHtml(found.companyName || found.fullName)}</strong> — ${escapeHtml(found.selectedPractices || found.formType)}</div>
           <div class="mono" style="font-size: 0.7rem; color: var(--ink-muted);">
-            Source: ${found.source === 'google_sheets_live' ? 'Live Google Sheet' : 'Local Workspace'} · Lead Score: ${found.leadScore || 'N/A'}
+            Submitted: ${found.timestampISO ? new Date(found.timestampISO).toLocaleString() : 'Active Mandate'} · Practice Desk Assigned
           </div>
         </div>
       `;

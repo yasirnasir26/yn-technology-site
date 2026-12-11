@@ -267,18 +267,30 @@ window.YN_ESTIMATOR = (function () {
         const saved = await window.YN_SHEETS.submitRecord('rfp_estimator', payload);
 
         finishBtn.disabled = false;
-        finishBtn.textContent = 'Generate Reference ID & Submit Brief';
+        finishBtn.textContent = 'Submit Brief & Request Proposal';
         form.reset();
         goToStep(1);
 
+        const banner = document.getElementById('estimatorSuccessBanner');
+        if (banner) {
+          banner.hidden = false;
+          banner.innerHTML = `
+            <div>
+              <div class="inline-success-banner__title">&#10003; Project Brief Submitted Successfully</div>
+              <div class="inline-success-banner__msg">
+                Thank you. Your scope blueprint has been received under Reference ID <strong class="mono">${saved.submissionId}</strong>. Our principal architects will follow up within 4 business hours.
+              </div>
+            </div>
+          `;
+        }
+
         if (window.YN_APP) {
           window.YN_APP.showToast(
-            `RFP Blueprint Logged (${saved.submissionId})`,
-            `Lead Score: ${saved.leadScore}/100 · ${saved.leadTier}. Track it anytime in Client Workspace.`,
+            'Form Submitted Successfully',
+            `Reference ID: ${saved.submissionId}. Our architects will respond shortly.`,
             true
           );
           window.YN_APP.renderTrackerDrawer();
-          window.YN_APP.openDrawer('trackerDrawer');
         }
       });
     }
