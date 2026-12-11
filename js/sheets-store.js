@@ -295,6 +295,37 @@ window.YN_SHEETS = (function () {
     }
   }
 
+  /**
+   * Silently transmits visitor arrival and exit-engagement logs to Visitor_Traffic_Logs.
+   * Uses navigator.sendBeacon on exit so the browser finishes delivery even as the tab closes.
+   */
+  function logVisit(visitRecord, useBeacon) {
+    const endpoint = getActiveEndpoint();
+    if (!endpoint || !isLiveConnected()) return;
+
+    const bodyStr = JSON.stringify({
+      token: CFG.SHARED_SECRET_TOKEN,
+      action: 'visit_log',
+      visit: visitRecord
+    });
+
+    if (useBeacon && navigator.sendBeacon) {
+      try {
+        navigator.sendBeacon(endpoint, new Blob([bodyStr], { type: 'text/plain;charset=utf-8' }));
+        return;
+      } catch (e) { /* fall through to fetch */ }
+    }
+
+    fetch(endpoint, {
+      method: 'POST',
+      mode: 'no-cors',
+      redirect: 'follow',
+      keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: bodyStr
+    }).catch(() => {});
+  }
+
   return {
     getActiveEndpoint,
     setCustomEndpoint,
@@ -304,6 +335,7 @@ window.YN_SHEETS = (function () {
     syncPendingQueue,
     lookupSubmission,
     exportToCSV,
-    updateSyncStatusBadges
+    updateSyncStatusBadges,
+    logVisit
   };
 })();
